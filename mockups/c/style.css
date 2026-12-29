@@ -1,0 +1,70 @@
+/* C. Front page: newspaper hierarchy, one lead story */
+:root{--ink:#1a1a1c;--soft:#5a5b60;--link:#8a1f2b;--rule:#b9babf;--bg:#fcfcfd}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Libre Franklin",Helvetica,Arial,sans-serif}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.skip{position:absolute;left:-999rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+.page{max-width:82rem;margin:0 auto;padding:0 2.5rem 4rem}
+p,ul,h1,h2,h3{margin:0}
+h1,h2,h3,.fig{font-family:Besley,Georgia,serif;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+h2 a,h3 a{color:inherit;text-decoration-color:var(--rule)}h2 a:hover,h3 a:hover{text-decoration-color:currentColor}
+.mast{padding:2.25rem 0 1.1rem;text-align:center}
+.mast h1{font-size:clamp(2.1rem,7.1vw,5.75rem);line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.date{display:flex;justify-content:space-between;gap:.25rem 1.5rem;flex-wrap:wrap;border-block:1px solid var(--ink);padding:.6rem 0}
+.date ul{display:flex;gap:1.25rem;list-style:none;padding:0}
+.front{display:grid;grid-template-columns:15.5rem minmax(0,1fr) 18rem;margin-top:1.75rem}
+.front>*{padding:0 1.75rem}
+.front>:first-child{padding-left:0}.front>:last-child{padding-right:0}
+.front>*+*{border-left:1px solid var(--rule)}
+.intro h2{font-size:1.5rem;line-height:1.22}
+.intro p{margin-top:.8rem}
+.lead h2{font-size:clamp(1.7rem,3.1vw,2.6rem);line-height:1.1}
+.lead .fig{font-size:clamp(4.5rem,8vw,7rem);line-height:.95;letter-spacing:-.06em;display:block;margin-top:1.4rem;color:var(--link)}
+.lead .cap{display:block;margin:.35rem 0 1.4rem;font-size:1.1875rem}
+.lead p{max-width:36rem;font-size:1.125rem}
+.side article+article{border-top:1px solid var(--rule);margin-top:1.4rem;padding-top:1.4rem}
+.side h3{font-size:1.4375rem;line-height:1.2}
+.side p{margin-top:.55rem}
+.soft{color:var(--soft)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px double var(--ink);margin-top:2.75rem;padding-top:1.6rem}
+.below>*{padding:0 1.75rem}.below>:first-child{padding-left:0}.below>:last-child{padding-right:0}
+.below>*+*{border-left:1px solid var(--rule)}
+.below h2{font-size:1.4375rem;margin-bottom:.8rem}
+.below p+p{margin-top:.9rem}
+b{font-weight:600}
+/* project page */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1.5rem;border-bottom:1px solid var(--ink);padding:1.4rem 0 .8rem}
+.top>a{white-space:nowrap;font:500 1.25rem/1 Besley,Georgia,serif;color:var(--ink);text-decoration:none}
+.top ul{display:flex;gap:1.25rem;list-style:none;padding:0}
+.story{max-width:62rem;margin:0 auto}
+.story header{text-align:center;padding:3.5rem 0 2.25rem}
+.story h1{font-size:clamp(2rem,4.9vw,3.75rem);line-height:1.07;letter-spacing:-.025em}
+.stand{font-size:1.25rem;line-height:1.5;max-width:41rem;margin:1.3rem auto 0}
+.by{color:var(--soft);margin-top:1rem}
+.cols{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:0 3rem;border-top:1px solid var(--rule);padding-top:1.9rem}
+.cols .fig{font-size:5.5rem;line-height:.95;letter-spacing:-.05em;color:var(--link);display:block}
+.cols aside p+p{margin-top:1.3rem}
+.text{font-size:1.125rem;line-height:1.62}
+.text h2{font-size:1.5rem;margin:2rem 0 .45rem}.text h2:first-child{margin-top:0}
+.text p+p{margin-top:.8rem}.text ul{padding-left:1.2rem}.text li{margin:.35rem 0}
+footer{margin:3.5rem auto 0;max-width:62rem;border-top:1px solid var(--ink);padding-top:1rem;display:flex;justify-content:space-between;gap:1rem}
+@media(max-width:64rem){
+  .front{grid-template-columns:minmax(0,1fr) 17rem}
+  .intro{grid-column:1/-1;padding:0 0 1.5rem!important;margin-bottom:1.5rem;border-bottom:1px solid var(--rule)}
+  .front>.lead{border-left:0;padding-left:0}
+}
+@media(max-width:48rem){
+  .page{padding:0 1.25rem 3rem}
+  .mast{padding:1.5rem 0 .9rem}.mast h1{font-size:min(2.1rem,8.6vw)}
+  .front,.below,.cols{grid-template-columns:minmax(0,1fr)}
+  .front>*,.below>*{padding:0!important;border-left:0!important}
+  .front>.intro{padding-bottom:1.5rem!important}
+  .top>a{font-size:1.125rem}
+  .side{border-top:1px solid var(--rule);margin-top:1.75rem;padding-top:1.5rem!important}
+  .below>*+*{border-top:1px solid var(--rule);margin-top:1.5rem;padding-top:1.4rem!important}
+  .story header{text-align:left;padding:2rem 0 1.6rem}
+  .cols aside{border-bottom:1px solid var(--rule);padding-bottom:1.5rem;margin-bottom:1.6rem}
+}

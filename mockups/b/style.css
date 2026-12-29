@@ -1,0 +1,63 @@
+/* B. Register: one grid, projects as comparable rows */
+:root{--ink:#111816;--soft:#51605b;--link:#0a5c48;--rule:#c5cfcb;--strong:#111816;--bg:#f4f7f6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 "Schibsted Grotesk",Helvetica,Arial,sans-serif}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.skip{position:absolute;left:-999rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+.page{max-width:77rem;margin:0 auto;padding:0 2.5rem 5rem}
+p,ul,dl,dd,h1,h2,h3{margin:0}
+.row{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:0 2.5rem}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:1.5rem 0}
+nav b,nav .home{font-weight:600;white-space:nowrap}
+nav ul{display:flex;gap:1.5rem;list-style:none;padding:0}
+.hero{padding:4.5rem 0 3.5rem}
+h1{font-weight:500;font-size:clamp(1.85rem,3.7vw,3rem);line-height:1.13;letter-spacing:-.022em;max-width:23em;text-wrap:balance}
+.hero h1{max-width:19em}
+.hero .proof{max-width:39rem;margin-top:1.4rem;font-size:1.1875rem}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 2rem;border-top:2px solid var(--strong);padding:1rem 0 0}
+.facts dt,.soft{color:var(--soft)}
+section{margin-top:4.5rem}
+section>h2,.full>h2{font-weight:600;font-size:1.375rem;letter-spacing:-.01em;line-height:1.3}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+th,td{text-align:left;vertical-align:top;font-weight:400;padding:1.15rem 2rem 1.3rem 0;border-top:1px solid var(--rule)}
+thead th{color:var(--soft);padding:.5rem 2rem .5rem 0;border-top:2px solid var(--strong)}
+tbody th{width:15.5rem}
+tbody th a{font-weight:600;font-size:1.1875rem;line-height:1.3;display:inline-block}
+tbody th span{display:block;color:var(--soft);margin-top:.25rem}
+td:last-child{padding-right:0;width:16rem}
+.lines{border-top:2px solid var(--strong);margin-top:1rem}
+.lines>div{padding:1.1rem 0 1.2rem;border-top:1px solid var(--rule)}
+.lines>div:first-child{border-top:0}
+.lines dt{color:var(--soft)}.lines dd p{max-width:42rem}.lines b{font-weight:600}
+.lines p+p{margin-top:.35rem}
+/* project page */
+.project{padding-top:4rem}
+.project h1{margin-bottom:3rem}
+.rail{align-self:start;position:sticky;top:1.5rem;border-top:2px solid var(--strong);padding-top:1rem}
+.rail dt{color:var(--soft)}.rail dd{margin-bottom:1rem}
+.body{border-top:2px solid var(--strong);padding-top:.9rem;font-size:1.125rem;line-height:1.55}
+.body>p,.body ul{max-width:41rem}
+.body h2{font-weight:600;font-size:1.375rem;letter-spacing:-.01em;margin:2.5rem 0 .5rem}
+.body p+p{margin-top:.8rem}.body ul{padding-left:1.2rem}.body li{margin:.35rem 0}
+.body .sum{font-size:1.375rem;line-height:1.42;letter-spacing:-.008em}
+footer{margin-top:4.5rem;border-top:1px solid var(--rule);padding-top:1.1rem;display:flex;justify-content:space-between;gap:1rem}
+@media(max-width:52rem){
+  .page{padding:0 1.25rem 4rem}
+  .row{grid-template-columns:1fr}
+  nav{font-size:1rem;gap:.875rem}nav ul{gap:.875rem}
+  .hero{padding:2.25rem 0 2rem}
+  .facts{grid-template-columns:1fr 1fr;gap:1rem 1.25rem}
+  section{margin-top:3.25rem}
+  table,tbody,tr,th,td{display:block;width:auto!important}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table{border-top:2px solid var(--strong)}
+  tr{border-top:1px solid var(--rule);padding:1rem 0 1.1rem}tr:first-child{border-top:0}
+  tbody th,tbody td{border:0;padding:0}tbody td{margin-top:.55rem}
+  td::before{content:attr(data-l);display:block;color:var(--soft)}
+  .project{padding-top:2rem}.project h1{margin-bottom:1.75rem}
+  .rail{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem;padding-bottom:.5rem}
+  .rail .wide{grid-column:1/-1}
+}
