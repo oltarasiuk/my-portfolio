@@ -4,8 +4,8 @@ export const siteConfig = {
   name: 'Oleksandr Tarasiuk',
   title: 'Full Stack Engineer',
   tagline: 'Full Stack Engineer · Backend-focused',
-  location: 'Kyiv, Ukraine · Available for relocation · EU Blue Card eligible (Summer 2026)',
-  bio: 'Full Stack Engineer with 2.5+ years building production Node.js/NestJS systems in fintech and automotive domains. Backend-focused: microservice architecture, event-driven pipelines (Kafka, RabbitMQ), and multi-database environments under real load.',
+  location: 'Würzburg, Germany · Open to Werkstudent / part-time roles',
+  bio: 'Full Stack Engineer with 3+ years building production Node.js/NestJS systems in fintech and automotive domains. Backend-focused: microservice architecture, event-driven pipelines (Kafka, RabbitMQ), and multi-database environments under real load.',
   siteUrl: 'https://tarasiuk.site/',
   ogImageVersion: 3,
 };
@@ -35,7 +35,7 @@ export const experienceConfig: ExperienceEntry[] = [
     period: 'Apr 2025 – Present',
     bullets: [
       'Led migration from monolithic to microservices architecture for a banking Cashback module, improving scalability and maintainability',
-      'Integrated Kafka, RabbitMQ, and Bull message brokers for reliable inter-service communication, processing 300+ transactions per second',
+      'Integrated Kafka, RabbitMQ, and Bull message brokers for reliable inter-service communication, processing 500+ transactions per second',
       'Implemented authentication and authorization using Keycloak and LDAP, supporting multi-tenant banking clients',
       'Wrote complex SQL transactions and optimized queries across PostgreSQL, Oracle, and MsSQL databases in production',
       'Managed deployments via Dokploy on AWS, configured CI/CD pipelines, and monitored logs through Kibana',
@@ -62,21 +62,27 @@ export type EducationEntry = {
   institution: string;
   institutionUrl: string;
   degree: string;
-  field: string;
+  field?: string;
   period: string;
-  ects: number;
-  status: string;
-  note: string;
-  courses: string[];
+  ects?: number;
+  status?: string;
+  note?: string;
+  courses?: string[];
 };
 
 export const educationConfig: EducationEntry[] = [
+  {
+    institution: 'Julius-Maximilians-Universität Würzburg',
+    institutionUrl: 'https://www.uni-wuerzburg.de',
+    degree: 'Mathematics, 1st semester; freemover student in UkrMath',
+    period: 'Oct 2026 – Present',
+  },
   {
     institution: 'Taras Shevchenko National University of Kyiv',
     institutionUrl: 'https://knu.ua',
     degree: 'Bachelor (incomplete)',
     field: 'Computer Science — System Analysis',
-    period: 'Sep 2021 – Dec 2023',
+    period: 'Sep 2021 – Nov 2023',
     ects: 120,
     status: 'Did not graduate',
     note: 'Completed 120 ECTS. Studies were interrupted due to the full-scale Russian invasion of Ukraine in February 2022, which significantly disrupted academic continuity. Did not complete the remaining requirements for the degree.',
@@ -134,12 +140,12 @@ export type Project = {
 export const projectsConfig: Project[] = [
   {
     name: 'Cashback Platform',
-    description: 'Microservice-based cashback platform for banks and fintechs. Processes 300+ card transactions per second, evaluating by MCC and terminal ID across multiple currencies.',
+    description: 'Microservice-based cashback platform for banks and fintechs. Processes 500+ card transactions per second, evaluating by MCC and terminal ID across multiple currencies.',
     role: 'Led backend architecture — microservices migration, message broker integration, multi-tenant auth, production DB work.',
     duration: '~1 year',
     company: '42flows.tech',
     tags: ['NestJS', 'Kafka', 'RabbitMQ', 'Keycloak', 'PostgreSQL', 'Oracle', 'MsSQL', 'AWS'],
-    link: 'https://42flows.tech/cashback-platform/',
+    link: 'https://42flows.tech/rewards-platform/',
     image: '/images/projects/cashback.png',
   },
   {
