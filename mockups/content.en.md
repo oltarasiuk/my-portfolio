@@ -1,4 +1,6 @@
-# Site content, English
+# Site content, English (first round)
+
+**Superseded:** the current copy is in `b2/*.html`.
 
 Source of facts: `src/config/site.ts` and the TagAll README. Nothing here comes from anywhere else.
 Mockups may shorten a sentence to fit a layout, but they may not add a fact.
@@ -11,7 +13,7 @@ Mockups may shorten a sentence to fit a layout, but they may not add a fact.
 
 **Lead:** I’m a backend-focused full-stack developer in Würzburg, looking for a Werkstudent or part-time role.
 
-**Proof:** I have built production systems in Node.js and NestJS for more than three years. Most recently I led the move of a banking cashback module from a monolith to microservices. It processes more than 500 transactions per second.
+**Proof:** I have built production systems in Node.js and NestJS for more than two and a half years. Most recently I led the move of a banking cashback module from a monolith to microservices. It processes more than 500 transactions per second.
 
 **Actions:** Email · CV (PDF) · GitHub · LinkedIn · Telegram
 
@@ -26,7 +28,7 @@ Mockups may shorten a sentence to fit a layout, but they may not add a fact.
 
 ### Experience
 
-- **42flows.tech**, Full-stack Developer, Apr 2025 – present.
+- **42flows.tech**, Full-stack Developer, Apr 2025 – May 2026.
   Microservices, message brokers, multi-tenant sign-in, and SQL on PostgreSQL, Oracle and MsSQL for a banking cashback module.
 - **CGS Team**, Full-stack Developer, Oct 2023 – Feb 2025.
   Backend work on three client products: Stripe subscriptions, Elasticsearch, AWS Cognito, Redis.
