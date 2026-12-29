@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>B3 – Cashback platform</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap"><nav aria-label="Main"><a class="me" href="index.html">Oleksandr Tarasiuk</a><ul><li><a href="index.html#projects">Projects</a></li><li><a href="../../public/CV_Nodejs_Tarasiuk.pdf">CV</a></li><li><a href="#" lang="de">Deutsch</a></li></ul></nav><header class="phead pic"><div><h1>Cashback platform for banks</h1><p class="say">You pay for something by card, and your bank gives part of the money back. I worked on the software that decides how much.</p><p class="meta">Full-stack developer at 42flows.tech, Apr 2025 – May 2026</p><div class="btns"><a class="btn main" href="https://42flows.tech/rewards-platform/">See the product page</a></div></div><div class="shot"><img src="img/cashback.webp" alt="Cashback platform picture from the product page"></div></header></div>
+<main id="main" class="wrap">
+<ol class="steps">
+<li><h3>A payment arrives</h3><p>It carries the type of shop, the terminal and the currency.</p></li>
+<li><h3>The rules are checked</h3><p>Each bank sets its own: which payments earn cashback, and how much.</p></li>
+<li><h3>Cashback is recorded</h3><p>If the customer returns the goods, the refund has to be handled too.</p></li>
+</ol>
+<section class="prose"><h2>From one bank to many</h2><div><p>When I joined, the module had been written for a single bank. The team was turning it into a platform that any bank could set up for itself. It was a small team, and for long stretches I was <b>one of its main developers</b>.</p><p>We also moved the module out of a monolith and into separate services. They pass work to each other through Kafka, RabbitMQ and Bull.</p><p class="num"><strong>500+</strong> transactions per second</p></div></section>
+<section class="prose"><h2>What I worked on</h2><div><div class="topics">
+<div><h3>Payments, refunds and reversals</h3><p>I reorganised this code so that each type of transaction has its own strategy. A new type can be added without touching the others.</p></div>
+<div><h3>Cashback rules</h3><p>I helped build the part where rules are configured, so adding a new rule takes less work.</p></div>
+<div><h3>Sign-in for several banks</h3><p>Every bank has its own users and access rights. I built this with Keycloak and LDAP.</p></div>
+<div><h3>Three databases</h3><p>The platform runs on PostgreSQL, Oracle and MS SQL. I wrote transactions and tuned slow queries on all three.</p></div>
+<div><h3>Releases</h3><p>I ran deployments on AWS with Dokploy, set up CI/CD and followed the logs in Kibana.</p></div></div></div></section>
+<section class="prose"><h2>AI tools around the platform</h2><div><p>I built MCP servers, which connect a chat assistant to a real system. With them, bank clients can work with <b>cashback segments and analytics straight from ChatGPT</b>. Another set gives our own team read-only access to databases when something goes wrong.</p><p>I also helped build an internal platform where AI agents take a Jira ticket and prepare a tested pull request.</p></div></section>
+<section class="prose"><h2>Built with</h2><div><ul class="tags"><li>TypeScript</li><li>NestJS</li><li>Kafka</li><li>RabbitMQ</li><li>Bull</li><li>PostgreSQL</li><li>Oracle</li><li>MS SQL</li><li>Redis</li><li>Keycloak</li><li>LDAP</li><li>AWS</li><li>Docker</li></ul><p class="quiet">Client names and internal details are left out on purpose.</p></div></section>
+<div class="next"><a href="index.html#projects">All projects</a><a href="cgs.html">Next: Three products at CGS Team</a></div></main><footer class="wrap" id="contact"><div class="end">
+<h2>Write to me: <a href="mailto:tarolv3@gmail.com">tarolv3@gmail.com</a></h2>
+<div class="links"><a href="../../public/CV_Nodejs_Tarasiuk.pdf">CV (PDF)</a><a href="https://github.com/oltarasiuk">GitHub</a><a href="https://www.linkedin.com/in/oltarasiuk/">LinkedIn</a><a href="https://t.me/oltarasiuk">Telegram</a></div>
+<p class="foot">Outside work I play guitar, climb and cook.</p>
+</div></footer></body></html>

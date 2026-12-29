@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>B3 – TagAll</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap"><nav aria-label="Main"><a class="me" href="index.html">Oleksandr Tarasiuk</a><ul><li><a href="index.html#projects">Projects</a></li><li><a href="../../public/CV_Nodejs_Tarasiuk.pdf">CV</a></li><li><a href="#" lang="de">Deutsch</a></li></ul></nav><header class="phead pic"><div><h1>TagAll</h1><p class="say">One place for every film, series, book, manga and game I want to remember. I built it for myself and use it every day.</p><p class="meta">Own project since 2023, open source</p><div class="btns"><a class="btn main" href="https://tagall.inanitionnn.space/">Open the live demo</a><a class="btn" href="https://github.com/oltarasiuk/tagall">Source code</a></div></div><div class="shot"><img src="img/tagall.webp" alt="TagAll library with films and books"></div></header></div>
+<main id="main" class="wrap">
+<section class="prose"><h2>Why I built it</h2><div><p>Films have one catalogue, books another, board games a third. I wanted <b>one library</b> where I can rate everything, add my own tags, sort it into a tier list, or pick something at random for the evening.</p></div></section>
+<section class="prose"><h2>How it finds similar titles</h2><div><p>When I add a title, its description is turned into a list of 1,536 numbers, called an embedding. Titles with a similar meaning get similar numbers.</p><p>To suggest something similar, the app looks for the <b>nearest neighbours</b>. PostgreSQL does this itself with the pgvector extension and an HNSW index. Free-text search works the same way: the query becomes a list of numbers too.</p><figure><div class="shot scroll"><img src="img/tagall-similar.webp" alt="TagAll list of similar items: Faust, Dr Jekyll and Mr Hyde, The Phantom of the Opera and others"></div><figcaption>What the app suggests next to Frankenstein, in a small test library.</figcaption></figure></div></section>
+<section class="prose"><h2>Eleven sources, one interface</h2><div><p>Every catalogue has its own API and its own idea of what a “title” is. Each one sits behind an <b>adapter with the same interface</b>. If a source has no access key, it is switched off and search keeps working.</p>
+<dl class="src"><div><dt>Films and series</dt><dd>TMDB, Fanart.tv</dd></div><div><dt>Books and comics</dt><dd>Open Library, Hardcover</dd></div><div><dt>Manga</dt><dd>AniList, MangaDex</dd></div><div><dt>Visual novels</dt><dd>VNDB</dd></div><div><dt>Video games</dt><dd>IGDB, RAWG, SteamGridDB</dd></div><div><dt>Board games</dt><dd>BoardGameGeek</dd></div></dl></div></section>
+<section class="prose"><h2>Rebuilt along the way</h2><div><p>The first version ran on NestJS and GraphQL. I later moved it to a single Next.js app with tRPC and Prisma. The app is made for one user, so the demo is a read-only view of my own library.</p></div></section>
+<section class="prose"><h2>Built with</h2><div><ul class="tags"><li>TypeScript</li><li>Next.js</li><li>React</li><li>tRPC</li><li>Prisma</li><li>PostgreSQL</li><li>pgvector</li><li>Redis</li><li>OpenAI API</li><li>Tailwind CSS</li><li>Vitest</li><li>Docker</li></ul></div></section>
+<div class="next"><a href="index.html#projects">All projects</a><a href="mytime.html">Next: MyTime</a></div></main><footer class="wrap" id="contact"><div class="end">
+<h2>Write to me: <a href="mailto:tarolv3@gmail.com">tarolv3@gmail.com</a></h2>
+<div class="links"><a href="../../public/CV_Nodejs_Tarasiuk.pdf">CV (PDF)</a><a href="https://github.com/oltarasiuk">GitHub</a><a href="https://www.linkedin.com/in/oltarasiuk/">LinkedIn</a><a href="https://t.me/oltarasiuk">Telegram</a></div>
+<p class="foot">Outside work I play guitar, climb and cook.</p>
+</div></footer></body></html>
