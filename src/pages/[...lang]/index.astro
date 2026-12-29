@@ -1,0 +1,84 @@
+---
+import Base from '@/layouts/Base.astro';
+import Card from '@/components/Card.astro';
+import Tags from '@/components/Tags.astro';
+import { copy, langPaths } from '@/i18n';
+import type { Lang } from '@/i18n/types';
+import { ownCards, site, skills, workCards } from '@/lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang].home;
+---
+
+<Base lang={lang} page="home">
+  <header class="open">
+    <h1>{t.h1} <em>{t.h1Accent}</em></h1>
+    <div>
+      <p class="say">{t.say}</p>
+      <div class="btns">
+        <a class="btn main" href={`mailto:${site.email}`}>{t.email}</a>
+        <a class="btn" href={site.cv}>{t.downloadCv}</a>
+        <a class="btn" href={site.github}>GitHub</a>
+        <a class="btn" href={site.linkedin}>LinkedIn</a>
+      </div>
+    </div>
+    <dl class="quick">
+      {t.facts.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
+    </dl>
+  </header>
+
+  <section id="projects">
+    <h2>{t.workTitle}</h2>
+    <div class="work">
+      {workCards.map((card) => <Card lang={lang} card={card} width={534} />)}
+    </div>
+  </section>
+
+  <section id="own">
+    <h2>{t.ownTitle}</h2>
+    <div class="own">
+      {ownCards.map((card) => <Card lang={lang} card={card} width={618} />)}
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>{t.experienceTitle}</h2>
+    <ul class="jobs">
+      {
+        t.jobs.map((job) => (
+          <li>
+            <div>
+              <h3>{job.h}</h3>
+              <p class="long">{job.long}</p>
+              <p class="when">{job.when}</p>
+            </div>
+            <div>{job.p.map((text) => <p set:html={text} />)}</div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>{t.skillsTitle}</h2>
+    <div class="skills">
+      {skills(lang).map((row, i) => <Tags tags={row} class={`t${i + 1}`} />)}
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>{t.educationTitle}</h2>
+    <ul class="edu">
+      {
+        t.education.map((item) => (
+          <li>
+            <h3>{item.h}</h3>
+            <p>{item.p}</p>
+            <p class="when">{item.when}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

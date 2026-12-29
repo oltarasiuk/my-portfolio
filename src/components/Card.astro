@@ -1,0 +1,27 @@
+---
+import Shot from './Shot.astro';
+import Tags from './Tags.astro';
+import { copy } from '@/i18n';
+import type { CardKey, Lang } from '@/i18n/types';
+import { cardPage, cardTags, path } from '@/lib/site';
+
+interface Props {
+  lang: Lang;
+  card: CardKey;
+  width: number;
+}
+
+const { lang, card, width } = Astro.props;
+const { h, p, alt, note } = copy[lang].home.cards[card];
+const { page, hash = '' } = cardPage[card];
+---
+
+<article class="card">
+  <Shot img={card} alt={alt} width={width} />
+  <div>
+    <h3><a href={path(lang, page) + hash}>{h}</a></h3>
+    <p>{p}</p>
+    {note && <p class="where">{note}</p>}
+    <Tags tags={cardTags[card]} />
+  </div>
+</article>

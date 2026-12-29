@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import Blocks from '@/components/Blocks.astro';
+import NextProject from '@/components/NextProject.astro';
+import Shot from '@/components/Shot.astro';
+import { copy, langPaths } from '@/i18n';
+import type { Lang } from '@/i18n/types';
+import { site } from '@/lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang].tagall;
+---
+
+<Base lang={lang} page="tagall">
+  <header class="phead">
+    <h1>{t.h1}</h1>
+    <p class="say">{t.say}</p>
+    <p class="meta">{t.meta}</p>
+    <div class="btns">
+      <a class="btn main" href={site.tagallDemo}>{t.demo}</a>
+      <a class="btn" href={site.tagallCode}>{t.code}</a>
+    </div>
+    <figure class="wide">
+      <Shot img="tagall" alt={t.alt} width={1104} eager />
+      <figcaption>{t.caption}</figcaption>
+    </figure>
+  </header>
+  <Blocks blocks={t.blocks} />
+  <NextProject lang={lang} next="mytime" />
+</Base>

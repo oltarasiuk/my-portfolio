@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import Blocks from '@/components/Blocks.astro';
+import NextProject from '@/components/NextProject.astro';
+import Shot from '@/components/Shot.astro';
+import { copy, langPaths } from '@/i18n';
+import type { Lang } from '@/i18n/types';
+import { site } from '@/lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang].cashback;
+---
+
+<Base lang={lang} page="cashback">
+  <header class="phead pic">
+    <div>
+      <h1>{t.h1}</h1>
+      <p class="say">{t.say}</p>
+      <p class="meta">{t.meta}</p>
+      <div class="btns"><a class="btn main" href={site.cashbackProduct}>{t.button}</a></div>
+    </div>
+    <Shot img="cashback" alt={t.alt} width={524} eager />
+  </header>
+  <ol class="steps">
+    {t.steps.map(([title, text]) => <li><h2>{title}</h2><p>{text}</p></li>)}
+  </ol>
+  <Blocks blocks={t.blocks} />
+  <NextProject lang={lang} next="cgs" />
+</Base>

@@ -1,0 +1,47 @@
+---
+import Shot from './Shot.astro';
+import Tags from './Tags.astro';
+import type { Block } from '@/i18n/types';
+
+interface Props {
+  blocks: Block[];
+}
+
+const { blocks } = Astro.props;
+---
+
+{
+  blocks.map(({ h, p, nums, topics, pairs, tags, note, fig }) => (
+    <section class="prose">
+      <h2>{h}</h2>
+      <div>
+        {p?.map((text) => <p set:html={text} />)}
+        {nums?.map(([value, label]) => (
+          <p class="num"><strong>{value}</strong> {label}</p>
+        ))}
+        {topics && (
+          <div class="topics">
+            {topics.map(([title, text]) => (
+              <div><h3>{title}</h3><p>{text}</p></div>
+            ))}
+          </div>
+        )}
+        {pairs && (
+          <dl class="src">
+            {pairs.map(([term, text]) => (
+              <div><dt>{term}</dt><dd>{text}</dd></div>
+            ))}
+          </dl>
+        )}
+        {fig && (
+          <figure>
+            <Shot img={fig.img} alt={fig.alt} width={764} scroll />
+            <figcaption>{fig.cap}</figcaption>
+          </figure>
+        )}
+        {tags && <Tags tags={tags} />}
+        {note && <p class="quiet">{note}</p>}
+      </div>
+    </section>
+  ))
+}

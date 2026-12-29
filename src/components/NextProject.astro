@@ -1,0 +1,18 @@
+---
+import { copy } from '@/i18n';
+import type { Lang } from '@/i18n/types';
+import { path, type PageKey } from '@/lib/site';
+
+interface Props {
+  lang: Lang;
+  next: Exclude<PageKey, 'home'>;
+}
+
+const { lang, next } = Astro.props;
+const { ui, ...pages } = copy[lang];
+---
+
+<div class="next">
+  <a href={`${path(lang, 'home')}#projects`}>{ui.allProjects}</a>
+  <a href={path(lang, next)}>{ui.next} {pages[next].h1}</a>
+</div>

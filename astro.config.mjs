@@ -5,7 +5,9 @@ export default defineConfig({
   site: 'https://tarasiuk.site/',
   output: 'static',
   compressHTML: true,
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } } }),
+  ],
   vite: {
     build: {
       cssMinify: true,

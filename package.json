@@ -10,16 +10,15 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "og": "node scripts/og-image.mjs"
+    "check": "tsc --noEmit"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
-    "@fontsource/inter": "^5.2.8",
-    "@fontsource/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
     "astro": "^6.1.2"
   },
   "devDependencies": {
-    "@resvg/resvg-js": "^2.6.2",
-    "sharp": "^0.34.5"
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3"
   }
 }

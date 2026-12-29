@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { images, type ImageKey } from '@/lib/images';
+
+interface Props {
+  img: ImageKey;
+  alt: string;
+  /** Width of the picture on a wide screen, in px. */
+  width: number;
+  /** Load at once, for a picture on the first screen. */
+  eager?: boolean;
+  scroll?: boolean;
+}
+
+const { img, alt, width, eager = false, scroll = false } = Astro.props;
+const src = images[img];
+const widths = [...new Set([480, 800, width, width * 2].map((w) => Math.min(w, src.width)))];
+const sizes = `(max-width: 40rem) ${scroll ? '44rem' : 'calc(100vw - 2.5rem)'}, (max-width: 60rem) calc(100vw - 5rem), ${width}px`;
+---
+
+<div class:list={['shot', { scroll }]} {...scroll ? { tabindex: 0, role: 'group', 'aria-label': alt } : {}}>
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    format="webp"
+    quality={82}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+</div>

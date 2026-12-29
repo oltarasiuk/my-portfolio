@@ -1,0 +1,51 @@
+---
+import Base from '@/layouts/Base.astro';
+import Blocks from '@/components/Blocks.astro';
+import NextProject from '@/components/NextProject.astro';
+import Shot from '@/components/Shot.astro';
+import { copy, langPaths } from '@/i18n';
+import type { Lang } from '@/i18n/types';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang].mytime;
+---
+
+<Base lang={lang} page="mytime">
+  <header class="phead">
+    <h1>{t.h1}</h1>
+    <p class="say">{t.say}</p>
+    <p class="meta">{t.meta}</p>
+    <figure class="wide">
+      <Shot img="mytime" alt={t.alt} width={1104} eager />
+      <figcaption>{t.caption}</figcaption>
+    </figure>
+  </header>
+  {
+    t.features.map(({ img, h, alt, p }) => (
+      <section class="feat">
+        <div>
+          <h2>{h}</h2>
+          {p.map((text) => <p set:html={text} />)}
+        </div>
+        <Shot img={img} alt={alt} width={706} />
+      </section>
+    ))
+  }
+  <section>
+    <h2>{t.restTitle}</h2>
+    <ul class="tiles">
+      {
+        t.tiles.map(({ img, h, alt, p }) => (
+          <li>
+            <Shot img={img} alt={alt} width={534} />
+            <h3>{h}</h3>
+            <p>{p}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <Blocks blocks={t.blocks} />
+  <NextProject lang={lang} next="cashback" />
+</Base>

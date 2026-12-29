@@ -1,0 +1,10 @@
+---
+interface Props {
+  tags: string[];
+  class?: string;
+}
+
+const { tags, class: extra } = Astro.props;
+---
+
+<ul class:list={['tags', extra]}>{tags.map((tag) => <li>{tag}</li>)}</ul>

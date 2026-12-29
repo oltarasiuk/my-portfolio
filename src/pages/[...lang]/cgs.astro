@@ -1,0 +1,40 @@
+---
+import Base from '@/layouts/Base.astro';
+import Blocks from '@/components/Blocks.astro';
+import NextProject from '@/components/NextProject.astro';
+import Shot from '@/components/Shot.astro';
+import Tags from '@/components/Tags.astro';
+import { copy, langPaths } from '@/i18n';
+import type { Lang } from '@/i18n/types';
+import { products } from '@/lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const { cgs: t, home } = copy[lang];
+---
+
+<Base lang={lang} page="cgs">
+  <header class="phead">
+    <h1>{t.h1}</h1>
+    <p class="say">{t.say}</p>
+    <p class="meta">{t.meta}</p>
+    <nav class="jump" aria-label={t.jumpLabel}>
+      {products.map(({ key }) => <a href={`#${key}`}>{t.products[key].h}</a>)}
+    </nav>
+  </header>
+  {
+    products.map(({ key, tags, url, label }, i) => (
+      <section class="product" id={key}>
+        <Shot img={key} alt={home.cards[key].alt} width={526} eager={i === 0} />
+        <div>
+          <h2>{t.products[key].h}</h2>
+          {t.products[key].p.map((text) => <p set:html={text} />)}
+          <Tags tags={tags} />
+          {url && <p><a href={url}>{label}</a></p>}
+        </div>
+      </section>
+    ))
+  }
+  <Blocks blocks={t.blocks} />
+  <NextProject lang={lang} next="tagall" />
+</Base>
